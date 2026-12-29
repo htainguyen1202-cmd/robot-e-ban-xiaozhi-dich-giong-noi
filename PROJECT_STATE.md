@@ -37,6 +37,32 @@ Làm khối đầu chạy độc lập trước, ổn định rồi mới làm �
 - Nói rảnh tay: tự nghe tiếp sau khi trả lời, nút giữ để nói chỉ dự phòng.
 - Chưa mua gì cho phần 2 cho tới khi biết kích thước và cân nặng khối đầu.
 
+## Bảng kiểm theo bước (đọc trước khi bắt đầu mỗi bước)
+
+Xong bước nào thì ghi kết quả thật vào đây, sửa lại chỗ nào trong tài liệu khác với thực tế, rồi mới qua bước sau.
+
+| Bước | Đọc trước | Không được quên |
+|---|---|---|
+| Mua bo | `DANH_SACH_MUA.html` | Chọn bản OLED, không chọn LCD (LCD chiếm chân TXD/RXD). Hỏi shop bo có firmware 2.5.2 không |
+| 1.1 Chạy bo | `DU_LIEU_FIRMWARE.md`, `THIET_KE_MO_RONG.md` | Ghi phiên bản firmware; sao lưu firmware gốc trước khi nạp; thử micro, loa, nút, OLED; mở trang cấu hình; xem có chọn được chân 43/44 không |
+| 1.2 Server, dịch | `HOC_MA_NGUON.md` | Đổi server ngay trên trang cấu hình, không sửa firmware. Khóa API chỉ để trên server. Hỏi trước khi cài hoặc dùng dịch vụ tốn phí |
+| 1.3 Pin, sạc | Nhóm B trong file này | Không dùng mạch sạc 2,4 A cho pin nhỏ. Chốt mạch chống hai nguồn đẩy ngược qua VIN |
+| 1.4 Vỏ | Phần Định hướng | Chừa cổng 4 chân xuống base: VIN, GND, TXD, RXD |
+| 2.0 Base bản thử | `THIET_KE_MO_RONG.md`, `DU_LIEU_FIRMWARE.md` | TXD nối RXD chéo nhau, chung GND, mức 3,3 V. Bỏ qua chữ rác lúc khởi động. Không cắm USB bo tím cùng lúc với nguồn base |
+| 2.1 Bánh xe | `THIET_KE_MO_RONG.md` | Kê bánh khỏi mặt bàn khi thử lần đầu. Pin motor riêng. Mọi lệnh chạy có thời gian, hết giờ tự dừng |
+| 2.2 Cảm biến | `THIET_KE_MO_RONG.md` | Base tự dừng, không chờ AI. Thử cả vật cản và mép bàn |
+| 2.3 Lái qua AI | `DU_LIEU_FIRMWARE.md` | Dùng nhóm lệnh `uart_*`; `self.car.*` chỉ điều khiển chân của bo tím. Trang cấu hình chưa thấy đăng nhập: chỉ dùng mạng nhà |
+| 2.4 Mạch in base | `THIET_KE_MO_RONG.md` | Chỉ vẽ khi bản thử chạy ổn. Mỗi loại cổng một kiểu đầu cắm. Có cầu chì pin |
+
+### Điều chưa kiểm chứng, phải thử trên bo thật
+
+- [ ] Bo nhận về đúng firmware 2.5.2 của shop, có trang cấu hình
+- [ ] Sơ đồ chân đọc từ file firmware đúng với bo
+- [ ] TXD/RXD là GPIO43/44 và chọn được trong mục UART
+- [ ] OLED chạy ổn khi có thêm cảm biến I2C chung dây
+- [ ] AI chọn đúng lệnh UART khi nói tiếng Việt
+- [ ] Trang cấu hình có mật khẩu hay không
+
 ## Bo chính: XH-S3E-AI_V1.0 (nhận dạng từ ảnh clip mẫu, 2026-12-29)
 
 - Bo tím, module XH-S3E N16R8 (16 MB flash, 8 MB PSRAM), khoảng 39 x 26 mm. Có sẵn micro, mạch loa NS4168, giắc loa, USB-C, LED RGB, nút IO0, RST, âm lượng + và -, chỗ cắm cáp màn hình LCD.
