@@ -1,6 +1,7 @@
 # Robot để bàn mini (trò chuyện + dịch giọng nói)
 
 Cập nhật: 2026-12-29
+Tham khảo (clip mẫu, nguyên lý, link bo mạch): `THAM_KHAO.md`
 Trạng thái: **Giai đoạn 1 và 2, bản nháp trên giấy, chờ duyệt ("Làm đi").** Chưa mua, chưa cài, chưa nạp gì.
 
 | GĐ | Nội dung | Trạng thái |
