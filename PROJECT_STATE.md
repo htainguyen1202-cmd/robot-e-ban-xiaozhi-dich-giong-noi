@@ -2,15 +2,54 @@
 
 Cập nhật: 2026-12-29
 Tham khảo (clip mẫu, nguyên lý, link bo mạch): `THAM_KHAO.md`
-Trạng thái: **Giai đoạn 1 và 2, bản nháp trên giấy, chờ duyệt ("Làm đi").** Chưa mua, chưa cài, chưa nạp gì.
+Tài liệu: `THIET_KE_MO_RONG.md` (board base), `DU_LIEU_FIRMWARE.md` (lệnh AI, API, chân, nguồn tải lại), `HOC_MA_NGUON.md` (lộ trình đọc mã), `DANH_SACH_MUA.html` (mua hàng).
+Trạng thái: **Định hướng 2 phần đã duyệt (2026-12-29).** **Bỏ breadboard, dùng bo tím như clip mẫu (người dùng chốt 2026-12-29).** Chưa mua, chưa cài, chưa nạp gì.
 
-| GĐ | Nội dung | Trạng thái |
-|---|---|---|
-| 1 | Danh sách linh kiện | Nháp, chờ duyệt |
-| 2 | Đấu dây, nguồn (giấy) | Nháp, chờ duyệt; chưa cắm breadboard |
-| 3-8 | Thử từng phần, firmware, dịch, server, pin, thu nhỏ | Chưa bắt đầu |
+## Định hướng (đã duyệt 2026-12-29)
 
-## Giai đoạn 1: linh kiện
+Làm khối đầu chạy độc lập trước, ổn định rồi mới làm đế 4 bánh để thành robot di động.
+
+    KHỐI ĐẦU (phần 1)                     BOARD BASE (phần 2)
+    ESP32-S3, micro, loa, OLED,           Vi điều khiển riêng, cổng module:
+    Wi-Fi, pin nhỏ + sạc                  4 bánh, servo, đèn, cảm biến; pin riêng
+          +--- cổng nối: VIN, GND, TXD, RXD ---+
+
+| Phần | Bước | Đạt khi | GĐ cũ |
+|---|---|---|---|
+| 1. Khối đầu | 1.1 Bo tím XH-S3E-AI + OLED + loa, cắm USB | Trò chuyện ổn định | 1-4 |
+| | 1.2 Server riêng, dịch Việt, Anh, Nhật | Dịch đúng cả hai chiều, khoảng 2-3 giây | 5-6 |
+| | 1.3 Pin và sạc | Chạy pin ổn định, sạc không nóng bất thường | 7 |
+| | 1.4 Bản xếp tầng, vỏ, có cổng nối đế | Dùng độc lập hằng ngày được | 8 |
+| 2. Board base | 2.0 Base bản thử (ESP32), nối bo tím qua UART | Nói "bật đèn", đèn trên base sáng | - |
+| | 2.1 Module 4 bánh cắm vào base, chạy riêng | Tiến, lùi, xoay, dừng đúng | - |
+| | 2.2 Cảm biến vật cản và chống rơi | Tự dừng an toàn | - |
+| | 2.3 Lái xe qua AI và điện thoại | Ra lệnh bằng giọng nói được | - |
+| | 2.4 Mạch in riêng cho base, thêm module | Chốt sau | - |
+
+Đang ở: bước 1.1, chưa mua bo. Phần thử dịch của 1.2 làm trên máy tính được trong lúc chờ linh kiện.
+
+- Hình dáng khối đầu theo clip mẫu: xếp tầng, OLED làm mặt, loa phía sau. Cỡ mục tiêu khoảng 30 x 30 x 50 mm, pin và loa quyết định số cuối.
+- Khác mẫu: pin LiPo dẹt có mạch bảo vệ (không hàn thẳng lên pin), mạch sạc hợp dòng pin, bọc cách điện khung.
+- **Một board base duy nhất, mọi module mở rộng cắm vào base, không cắm vào bo tím (người dùng chốt 2026-12-29).** Đế xe là module của base. Cổng và bộ lệnh: `THIET_KE_MO_RONG.md`.
+- Khối đầu tháo rời được khỏi đế. Đầu chỉ gửi lệnh; đế tự lo motor và tự dừng khi gặp vật cản, sắp rơi hoặc mất tín hiệu, không chờ AI.
+- Pin motor tách khỏi pin đầu. Mạch nguồn phải chống hai nguồn đẩy ngược vào nhau khi gắn đế (chốt ở 1.3).
+- Tạm lấy: xe chạy trên sàn trong nhà; điều khiển bằng giọng nói trước, điện thoại sau.
+- Nói rảnh tay: tự nghe tiếp sau khi trả lời, nút giữ để nói chỉ dự phòng.
+- Chưa mua gì cho phần 2 cho tới khi biết kích thước và cân nặng khối đầu.
+
+## Bo chính: XH-S3E-AI_V1.0 (nhận dạng từ ảnh clip mẫu, 2026-12-29)
+
+- Bo tím, module XH-S3E N16R8 (16 MB flash, 8 MB PSRAM), khoảng 39 x 26 mm. Có sẵn micro, mạch loa NS4168, giắc loa, USB-C, LED RGB, nút IO0, RST, âm lượng + và -, chỗ cắm cáp màn hình LCD.
+- Hàng chân 8 lỗ (đọc từ ảnh sản phẩm): GND, 3V3, IO42/SCL, IO41/SDA, VIN, GND, RXD, TXD. OLED cắm 4 chân GND, 3V3, SCL, SDA.
+- Nối đế xe: dùng VIN, GND, RXD, TXD. Lưu ý: đây có vẻ là UART0, in log lúc khởi động, đế phải bỏ qua dữ liệu rác hoặc đổi chân log trong firmware. Không còn chân dư cho "báo đã gắn đế": nhận biết bằng tin nhắn UART.
+- Firmware: shop MShop có bản dựng sẵn "Esp32 S3 tím SSD1306 128x64" (v2.5.2, từ đánh thức "alexa") tại https://mshop.io.vn/nap-code-xiaozhi. Trong file nạp có tên bo `bread-compact-wifi`.
+- Chân micro, loa, nút, OLED, đèn trong firmware bo tím 2.5.2 trùng hoàn toàn `config.h` của `bread-compact-wifi` (đọc từ file .bin, chưa thử trên bo thật). Chi tiết và lộ trình đọc mã: `HOC_MA_NGUON.md`. Mã tải về ở `nguon/` (không đẩy Git). Sao lưu firmware gốc trước khi nạp bản tự dựng.
+- Hướng mở rộng (người dùng nêu 2026-12-29): bo tím làm trung tâm, thêm ngoại vi, điều khiển qua AI, cấu hình module và Wi-Fi bằng điện thoại. Firmware 2.5.2 có sẵn trang cấu hình ngoại vi và UART, nên bản đầu dùng luôn; board base (ESP32) nối UART. Thiết kế: `THIET_KE_MO_RONG.md`.
+- Mẫu điều khiển đế qua UART có sẵn trong XiaoZhi: bo `esp-sparkbot`. Đổi API: nhập server riêng vào robot, không cần sửa firmware.
+- Mạch sạc trong clip: khớp loại "Mạch sạc dự phòng Type-C 5V 2A có đèn báo" (MShop 20.000 đ). Dòng sạc 2,4 A, không dùng cho pin nhỏ.
+- Danh sách mua: `DANH_SACH_MUA.html`. Bo + OLED + loa 305.000 đ, cáp 20.000 đ; dụng cụ khi làm pin 379.000 đ.
+
+## Phương án cũ, không dùng: linh kiện rời trên breadboard (nhóm B về pin vẫn để tham khảo)
 
 Giá: [T] = giá niêm yết tìm thấy trên web shop Việt Nam 12/2026, chưa kiểm tồn kho. [Ư] = ước lượng, chưa tra được giá.
 
@@ -42,7 +81,7 @@ Tổng nhóm A: khoảng 450.000-750.000 đ, chưa gồm phí giao.
 
 Lý do chưa chọn IP5306: mạch sạc tới 2,1 A, quá 1C với pin 2000 mAh và khoảng 2C với pin 1000 mAh; tự ngắt khi tải dưới 45 mA trong 32 s.
 
-## Giai đoạn 2: đấu dây
+## Phương án cũ, không dùng: đấu dây breadboard
 
 Nguồn chân: `main/boards/bread-compact-wifi/config.h`, xiaozhi-esp32 v2.6.1, commit b6e4410. Chân dự kiến khớp 100%.
 
@@ -127,7 +166,7 @@ https://www.facebook.com/share/v/1dWgKbA7wJ/ (2:06, đã xem và chép lời b�
 
 ## Hướng thu nhỏ (GĐ 8, đề xuất)
 
-- Thử trên breadboard với DevKitC-1 trước (khoảng 57 x 28 mm, không vừa cỡ mẫu). Chạy ổn thì ghép module có sẵn; mạch in riêng chỉ làm nếu muốn nhỏ hơn nữa hoặc làm nhiều con.
+- Dùng bo tím XH-S3E-AI, chạy ổn thì xếp tầng với pin và mạch sạc; mạch in riêng chỉ làm nếu muốn nhỏ hơn nữa hoặc làm nhiều con.
 - Bo nhỏ: Waveshare ESP32-S3-Zero bản 8 MB + 8 MB (23,5 x 18 mm) hoặc ESP32-S3 Super Mini (khoảng 23 x 18 mm, thường 4 MB + 2 MB, 92.000-155.000 đ).
 - Bản 4 MB + 2 MB dùng PSRAM quad: phải chỉnh cấu hình firmware. Chưa kiểm hai bo có đưa ra đủ chân không.
 - Loa hộp nhỏ 8 ohm, pin LiPo dẹt có mạch bảo vệ.
@@ -146,7 +185,6 @@ https://www.facebook.com/share/v/1dWgKbA7wJ/ (2:06, đã xem và chép lời b�
 ## Đề xuất chưa được duyệt
 
 - Server riêng đi ba bước trước: nhận giọng, Gemini, đọc giọng. Nếu chậm mới chuyển sang Gemini Live.
-- Làm GĐ 6 (server riêng) trước phần dịch của GĐ 5; nét mặt OLED làm trước được.
 - Lời dặn dịch Việt, Anh, Nhật ghi cố định trên server: dịch luôn, không hỏi lại.
 
 ## Yêu cầu thêm: cấu hình bằng điện thoại
@@ -156,9 +194,9 @@ https://www.facebook.com/share/v/1dWgKbA7wJ/ (2:06, đã xem và chép lời b�
 
 ## Đang chờ người dùng
 
-- Ngân sách, kích thước vỏ, linh kiện và dụng cụ đã có.
-- Thời gian dùng pin mong muốn; đường dẫn code Tiểu Cường (cần ở GĐ 6).
-- Duyệt các đề xuất ở trên, rồi nói "Làm đi" để chốt danh sách mua và cắm breadboard.
+- Ngân sách, kích thước vỏ. (Linh kiện và dụng cụ: chưa có món nào, chưa mua.)
+- Thời gian dùng pin mong muốn; xác nhận code Tiểu Cường ở `D:\Du an\Build trợ lý ảo` (cần ở bước 1.2).
+- Duyệt các đề xuất ở trên, rồi nói "Làm đi" để mua bo và chạy bước 1.1.
 
 ## Quy tắc làm việc
 
@@ -168,4 +206,4 @@ https://www.facebook.com/share/v/1dWgKbA7wJ/ (2:06, đã xem và chép lời b�
 - Hỏi trước khi cài phần mềm, nạp firmware, deploy hoặc dùng dịch vụ tốn phí.
 - Không ghi khóa API hay mật khẩu Wi-Fi vào code.
 - Chỉ sửa đúng chỗ cần, không để lại file rác. Trả lời tiếng Việt, ngắn gọn.
-- Mỗi giai đoạn đạt mới qua bước sau. Máy người dùng chạy Windows, thư mục dự án: D:\Du an\AI Robot
+- Mỗi bước đạt mới qua bước sau. Máy người dùng chạy Windows, thư mục dự án: D:\Du an\AI Robot
