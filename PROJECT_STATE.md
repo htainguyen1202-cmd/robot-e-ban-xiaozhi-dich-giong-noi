@@ -161,6 +161,7 @@ https://www.facebook.com/share/v/1dWgKbA7wJ/ (2:06, đã xem và chép lời b�
 
 ## Quy tắc làm việc
 
+- Đồng bộ Git (chốt 2026-12-29): khi làm chỉ sửa trên thư mục máy, không tự commit/push. Khi người dùng nói "lưu dự án" hoặc yêu cầu đẩy lên Git: cập nhật file này, commit và push lên `main` để làm tiếp trên điện thoại. Đầu phiên: fetch, có bản mới trên GitHub thì pull trước khi sửa. Không force push.
 - Tra datasheet hoặc mã nguồn cho chân, điện áp, dòng; không chắc thì nói rõ.
 - Cảnh báo trước bước có thể cháy linh kiện hoặc nguy hiểm với pin LiPo.
 - Hỏi trước khi cài phần mềm, nạp firmware, deploy hoặc dùng dịch vụ tốn phí.
